@@ -1,7 +1,5 @@
 // KuesionerAuto SIAKADU UNILA (/siakad/list_angket)
 // Adapted from https://github.com/dafahan/AutoKuesioner (MIT)
-// Dynamically detects NPM, skips already-validated rows, parses #form_data,
-// supports fixed and per-question randomized ratings, and verifies server responses.
 
 (function () {
     'use strict';
@@ -20,7 +18,7 @@
         running: false,
         cancelRequested: false,
         minimized: false,
-        pendingAction: null, // { mode: 'all' | 'single', count, rating }
+        pendingAction: null, // { mode: 'all' | 'single', count, rating, npm }
         shadow: null
     };
 
@@ -287,9 +285,9 @@
             row.style.backgroundColor = '#ECFDF5';
             const diisiCell = row.querySelector('td:nth-child(5)');
             const validCell = row.querySelector('td:nth-child(6)');
-            if (diisiCell) diisiCell.innerHTML = '<i class="fa fa-check" style="color:#14532D" title="Diisi"></i>';
+            if (diisiCell) diisiCell.innerHTML = '<i class="fa fa-check" style="color:#065F46" title="Diisi"></i>';
             if (validCell && CONFIG.VALIDATE_ON_SUBMIT) {
-                validCell.innerHTML = '<i class="fa fa-check" style="color:#14532D" title="Valid"></i>';
+                validCell.innerHTML = '<i class="fa fa-check" style="color:#065F46" title="Valid"></i>';
             }
         }
         button.classList.remove('btn-info', 'btn-danger');
@@ -606,21 +604,27 @@
         return `
             :host {
                 all: initial;
-                --paper: #FAF7F2;
-                --surface: #F1EBE0;
-                --ink: #1C1917;
-                --ink-muted: #57534E;
-                --border: #D6CFC2;
-                --control-border: #78716C;
-                --accent: #14532D;
-                --accent-hover: #0F3F22;
-                --accent-active: #0B2E19;
-                --success-bg: #ECFDF5;
+                --bg: #FFFFFF;
+                --surface: #F4F6F9;
+                --ink: #111827;
+                --ink-muted: #4B5563;
+                --border: #D1D5DB;
+                --control-border: #6B7280;
+                --accent: #0B3B8C;
+                --accent-hover: #082D6B;
+                --accent-active: #062152;
+                --header-muted: #DBEAFE;
+                --confirm-bg: #EFF6FF;
+                --ok-bg: #ECFDF5;
+                --ok-ink: #065F46;
+                --ok-border: #047857;
                 --error-ink: #991B1B;
                 --error-bg: #FEF2F2;
+                --error-border: #B91C1C;
                 --warn-ink: #92400E;
                 --warn-bg: #FFFBEB;
-                font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+                --warn-border: #B45309;
+                font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
                 color: var(--ink);
             }
 
@@ -648,136 +652,153 @@
 
             .aq-shell {
                 position: fixed;
-                top: 14px;
-                right: 14px;
+                top: 12px;
+                right: 12px;
                 z-index: 99999;
-                max-width: calc(100vw - 28px);
-                font-size: 14px;
+                max-width: calc(100vw - 24px);
+                font-size: 13.5px;
                 line-height: 1.45;
             }
 
             .aq-dock {
                 min-height: 44px;
                 padding: 8px 14px;
-                border-radius: 8px;
-                border: 1px solid var(--control-border);
-                border-top: 3px solid var(--accent);
-                background: var(--paper);
-                color: var(--ink);
-                font-family: "Segoe UI", system-ui, sans-serif;
+                border-radius: 4px;
+                border: 1px solid var(--accent);
+                background: var(--accent);
+                color: #FFFFFF;
+                font-family: inherit;
                 font-size: 13px;
                 font-weight: 600;
-                box-shadow: 0 8px 20px rgba(28, 25, 23, 0.14);
+                box-shadow: 0 4px 16px rgba(17, 24, 39, 0.16);
             }
 
             .aq-dock:hover {
-                background: var(--surface);
+                background: var(--accent-hover);
+                border-color: var(--accent-hover);
+            }
+
+            .aq-dock:active {
+                background: var(--accent-active);
             }
 
             .aq-card {
-                width: 324px;
+                width: 316px;
                 max-width: 100%;
-                background: var(--paper);
+                background: var(--bg);
                 border: 1px solid var(--border);
-                border-top: 3px solid var(--accent);
-                border-radius: 8px;
-                box-shadow: 0 10px 28px rgba(28, 25, 23, 0.14);
+                border-radius: 4px;
+                box-shadow: 0 4px 16px rgba(17, 24, 39, 0.16);
                 color: var(--ink);
                 overflow: hidden;
             }
 
             .aq-header {
                 display: flex;
-                align-items: flex-start;
+                align-items: center;
                 justify-content: space-between;
-                gap: 10px;
-                padding: 14px 16px 12px;
-                border-bottom: 1px solid var(--border);
+                gap: 8px;
+                padding: 10px 12px 10px 14px;
+                background: var(--accent);
+                color: #FFFFFF;
             }
 
             .aq-brand {
-                display: flex;
-                align-items: center;
-                gap: 9px;
                 min-width: 0;
-            }
-
-            .aq-brand-mark {
-                width: 28px;
-                height: 28px;
-                flex-shrink: 0;
-                display: block;
             }
 
             .aq-title {
                 margin: 0;
-                font-family: Georgia, Cambria, "Times New Roman", serif;
-                font-size: 17px;
+                font-size: 14.5px;
                 font-weight: 700;
                 letter-spacing: -0.01em;
-                color: var(--ink);
+                color: #FFFFFF;
                 line-height: 1.25;
             }
 
             .aq-subtitle {
-                margin: 2px 0 0;
-                font-size: 12px;
-                color: var(--ink-muted);
+                margin: 1px 0 0;
+                font-size: 11.5px;
+                color: var(--header-muted);
             }
 
             .aq-header-actions {
                 display: flex;
-                gap: 4px;
+                gap: 2px;
                 flex-shrink: 0;
             }
 
             .aq-icon-btn {
-                width: 32px;
-                height: 32px;
+                width: 34px;
+                height: 34px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
                 border: 1px solid transparent;
-                border-radius: 6px;
+                border-radius: 3px;
                 background: transparent;
-                color: var(--ink-muted);
+                color: #FFFFFF;
                 padding: 0;
             }
 
             .aq-icon-btn:hover {
-                background: var(--surface);
-                border-color: var(--border);
-                color: var(--ink);
+                background: rgba(255, 255, 255, 0.16);
+            }
+
+            .aq-icon-btn:active {
+                background: rgba(255, 255, 255, 0.24);
+            }
+
+            .aq-icon-btn:focus-visible {
+                outline: 2px solid #FFFFFF;
+                outline-offset: 1px;
             }
 
             .aq-meta {
-                padding: 10px 16px 12px;
+                padding: 10px 14px;
                 background: var(--surface);
                 border-bottom: 1px solid var(--border);
             }
 
-            .aq-meta-row {
-                display: flex;
-                justify-content: space-between;
-                align-items: baseline;
+            .aq-meta-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
                 gap: 8px;
-                font-size: 12.5px;
+            }
+
+            .aq-meta-item {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                min-width: 0;
+            }
+
+            .aq-meta-item--right {
+                text-align: right;
             }
 
             .aq-meta-label {
+                font-size: 11.5px;
                 color: var(--ink-muted);
             }
 
             .aq-meta-val {
+                font-size: 13px;
                 font-weight: 600;
                 font-variant-numeric: tabular-nums;
                 color: var(--ink);
+                word-break: break-word;
+            }
+
+            .aq-meta-val--mono {
+                font-family: ui-monospace, Consolas, "Liberation Mono", monospace;
+                font-size: 12.5px;
             }
 
             .aq-summary-track {
                 margin-top: 8px;
-                height: 6px;
-                border-radius: 3px;
+                height: 4px;
+                border-radius: 2px;
                 background: var(--border);
                 overflow: hidden;
             }
@@ -789,20 +810,20 @@
             }
 
             .aq-body {
-                padding: 14px 16px 16px;
+                padding: 12px 14px 14px;
                 display: flex;
                 flex-direction: column;
-                gap: 12px;
+                gap: 10px;
             }
 
             .aq-field {
                 display: flex;
                 flex-direction: column;
-                gap: 5px;
+                gap: 4px;
             }
 
             .aq-label {
-                font-size: 12.5px;
+                font-size: 12px;
                 font-weight: 600;
                 color: var(--ink);
             }
@@ -810,10 +831,10 @@
             .aq-select {
                 width: 100%;
                 min-height: 40px;
-                padding: 7px 10px;
+                padding: 6px 9px;
                 border: 1px solid var(--control-border);
-                border-radius: 6px;
-                background: #FFFFFF;
+                border-radius: 3px;
+                background: var(--bg);
                 color: var(--ink);
                 font-family: inherit;
                 font-size: 13px;
@@ -850,13 +871,13 @@
             .aq-actions {
                 display: flex;
                 gap: 8px;
-                margin-top: 2px;
+                margin-top: 10px;
             }
 
             .aq-btn {
                 min-height: 44px;
-                padding: 9px 12px;
-                border-radius: 6px;
+                padding: 8px 12px;
+                border-radius: 3px;
                 font-family: inherit;
                 font-size: 13px;
                 font-weight: 600;
@@ -880,31 +901,40 @@
 
             .aq-btn--secondary {
                 flex: 1;
-                background: var(--paper);
+                background: var(--bg);
                 color: var(--ink);
                 border-color: var(--control-border);
             }
 
             .aq-btn--secondary:hover:not(:disabled) {
                 background: var(--surface);
+                border-color: var(--ink);
+            }
+
+            .aq-btn--secondary:active:not(:disabled) {
+                background: #E5E7EB;
             }
 
             .aq-btn--danger {
                 width: 100%;
                 background: var(--error-bg);
                 color: var(--error-ink);
-                border-color: var(--error-ink);
+                border-color: var(--error-border);
             }
 
             .aq-btn--danger:hover:not(:disabled) {
                 background: #FEE2E2;
             }
 
+            .aq-btn--danger:active:not(:disabled) {
+                background: #FECACA;
+            }
+
             .aq-confirm {
-                background: var(--surface);
-                border: 1px solid var(--control-border);
-                border-radius: 6px;
-                padding: 11px 12px;
+                background: var(--confirm-bg);
+                border: 1px solid var(--accent);
+                border-radius: 3px;
+                padding: 10px 12px;
                 display: flex;
                 flex-direction: column;
                 gap: 10px;
@@ -927,7 +957,7 @@
 
             .aq-progress {
                 border-top: 1px solid var(--border);
-                padding-top: 12px;
+                padding-top: 10px;
                 display: flex;
                 flex-direction: column;
                 gap: 6px;
@@ -950,8 +980,8 @@
             }
 
             .aq-progress-track {
-                height: 8px;
-                border-radius: 4px;
+                height: 6px;
+                border-radius: 2px;
                 background: var(--border);
                 overflow: hidden;
             }
@@ -963,14 +993,15 @@
             }
 
             .aq-progress-stats {
-                font-size: 12px;
+                font-family: ui-monospace, Consolas, "Liberation Mono", monospace;
+                font-size: 11.5px;
                 font-variant-numeric: tabular-nums;
                 color: var(--ink-muted);
             }
 
             .aq-state-box {
-                padding: 12px;
-                border-radius: 6px;
+                padding: 10px 12px;
+                border-radius: 3px;
                 border: 1px solid var(--border);
                 background: var(--surface);
                 display: flex;
@@ -985,7 +1016,7 @@
 
             .aq-state-box--error {
                 background: var(--error-bg);
-                border-color: var(--error-ink);
+                border-color: var(--error-border);
                 color: var(--error-ink);
             }
 
@@ -995,7 +1026,7 @@
 
             .aq-feedback {
                 padding: 10px 12px;
-                border-radius: 6px;
+                border-radius: 3px;
                 border: 1px solid var(--border);
                 font-size: 12.5px;
                 display: flex;
@@ -1013,26 +1044,26 @@
             }
 
             .aq-feedback--success {
-                background: var(--success-bg);
-                border-color: var(--accent);
-                color: var(--accent);
+                background: var(--ok-bg);
+                border-color: var(--ok-border);
+                color: var(--ok-ink);
             }
 
             .aq-feedback--error {
                 background: var(--error-bg);
-                border-color: var(--error-ink);
+                border-color: var(--error-border);
                 color: var(--error-ink);
             }
 
             .aq-feedback--warn {
                 background: var(--warn-bg);
-                border-color: var(--warn-ink);
+                border-color: var(--warn-border);
                 color: var(--warn-ink);
             }
 
             .aq-link-btn {
                 align-self: flex-start;
-                margin-top: 4px;
+                margin-top: 2px;
                 padding: 4px 0;
                 border: none;
                 background: transparent;
@@ -1047,11 +1078,21 @@
                 .aq-btn,
                 .aq-dock,
                 .aq-icon-btn {
-                    transition: background-color 0.15s ease, border-color 0.15s ease;
+                    transition: background-color 0.12s ease, border-color 0.12s ease;
                 }
                 .aq-summary-fill,
                 .aq-progress-fill {
-                    transition: width 0.25s ease;
+                    transition: width 0.2s ease;
+                }
+            }
+
+            @media (pointer: coarse), (max-width: 480px) {
+                .aq-icon-btn {
+                    width: 44px;
+                    height: 44px;
+                }
+                .aq-select {
+                    min-height: 44px;
                 }
             }
 
@@ -1098,41 +1139,33 @@
             <section id="aq-control-panel" class="aq-card" aria-label="Panel KuesionerAuto SIAKADU">
                 <div class="aq-header">
                     <div class="aq-brand">
-                        <svg class="aq-brand-mark" viewBox="0 0 128 128" width="28" height="28" fill="none" aria-hidden="true">
-                            <rect x="6" y="6" width="116" height="116" rx="26" fill="#14532D"/>
-                            <rect x="13" y="13" width="102" height="102" rx="20" stroke="#FAF7F2" stroke-opacity="0.22" stroke-width="2.5"/>
-                            <path d="M34 62C38.5 70 49.5 70 54 62" stroke="#FAF7F2" stroke-width="7.5" stroke-linecap="round"/>
-                            <path d="M74 62C78.5 70 89.5 70 94 62" stroke="#FAF7F2" stroke-width="7.5" stroke-linecap="round"/>
-                            <path d="M56 84C60 88 68 88 72 84" stroke="#FAF7F2" stroke-width="6.5" stroke-linecap="round"/>
-                            <path d="M84 28H99L84 44H99" stroke="#FAF7F2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        <div>
-                            <h2 class="aq-title">KuesionerAuto</h2>
-                            <p class="aq-subtitle">SIAKADU Universitas Lampung</p>
-                        </div>
+                        <h2 class="aq-title">KuesionerAuto</h2>
+                        <p class="aq-subtitle">SIAKADU UNILA</p>
                     </div>
                     <div class="aq-header-actions">
                         <button id="aq-min-btn" type="button" class="aq-icon-btn" aria-label="Perkecil panel" title="Perkecil panel">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                <path d="M3 8.5H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8.5H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
                             </svg>
                         </button>
                         <button id="aq-close-btn" type="button" class="aq-icon-btn" aria-label="Tutup panel" title="Tutup panel">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
                             </svg>
                         </button>
                     </div>
                 </div>
 
                 <div class="aq-meta">
-                    <div class="aq-meta-row">
-                        <span class="aq-meta-label">NPM</span>
-                        <span id="aq-npm-value" class="aq-meta-val">-</span>
-                    </div>
-                    <div class="aq-meta-row" style="margin-top:4px;">
-                        <span class="aq-meta-label">Status periode ini</span>
-                        <span id="aq-count-value" class="aq-meta-val">0 / 0 valid</span>
+                    <div class="aq-meta-grid">
+                        <div class="aq-meta-item">
+                            <span class="aq-meta-label">NPM</span>
+                            <span id="aq-npm-value" class="aq-meta-val aq-meta-val--mono">-</span>
+                        </div>
+                        <div class="aq-meta-item aq-meta-item--right">
+                            <span class="aq-meta-label">Status periode</span>
+                            <span id="aq-count-value" class="aq-meta-val">0 / 0 valid</span>
+                        </div>
                     </div>
                     <div class="aq-summary-track" aria-hidden="true">
                         <div id="aq-summary-fill" class="aq-summary-fill"></div>
@@ -1188,7 +1221,7 @@
                             </div>
                         </div>
 
-                        <div class="aq-actions" style="margin-top:12px;">
+                        <div class="aq-actions">
                             <button id="aq-test-btn" type="button" class="aq-btn aq-btn--secondary">Uji 1</button>
                             <button id="aq-start-btn" type="button" class="aq-btn aq-btn--primary">Isi Semua</button>
                         </div>

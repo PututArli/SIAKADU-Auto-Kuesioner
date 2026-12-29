@@ -75,7 +75,3 @@ Saat dijalankan lewat DevTools Console, helper berikut juga tersedia:
 ## Kredit dan Sumber Awal
 
 Proyek ini merupakan pengembangan dan pembaruan dari repo asli [dafahan/AutoKuesioner](https://github.com/dafahan/AutoKuesioner) (MIT License), diperbarui agar kompatibel dengan alur SIAKADU UNILA terbaru, mendukung Extension Manifest V3, deteksi NPM otomatis, dan pengacakan nilai per pertanyaan.
-
-## Lisensi
-
-Proyek ini dilisensikan di bawah [MIT License](LICENSE).

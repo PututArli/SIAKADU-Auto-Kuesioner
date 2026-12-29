@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "KuesionerAuto SIAKADU UNILA",
+  "version": "2.1.0",
+  "description": "Otomatisasi pengisian kuesioner perkuliahan di SIAKADU Universitas Lampung (/siakad/list_angket).",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "KuesionerAuto SIAKADU",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://siakadu.unila.ac.id/siakad/list_angket*"
+      ],
+      "js": [
+        "fill.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

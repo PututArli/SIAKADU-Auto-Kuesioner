@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KuesionerAuto SIAKADU UNILA</title>
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --surface: #F1EBE0;
+      --ink: #1C1917;
+      --ink-muted: #57534E;
+      --border: #D6CFC2;
+      --control-border: #78716C;
+      --accent: #14532D;
+      --accent-hover: #0F3F22;
+      --accent-active: #0B2E19;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      width: 320px;
+      min-width: 280px;
+      max-width: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      border-top: 3px solid var(--accent);
+    }
+
+    a[href],
+    button:not(:disabled) {
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .version {
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    main {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-align: center;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .cta {
+        transition: background-color 0.15s ease, transform 0.1s ease;
+      }
+    }
+
+    .cta:hover {
+      background: var(--accent-hover);
+    }
+
+    .cta:active {
+      background: var(--accent-active);
+      transform: translateY(1px);
+    }
+
+    .notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    .notes h2 {
+      margin: 0 0 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .notes ol {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-muted);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .notes strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 10px 18px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      word-break: break-word;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-row">
+      <div class="brand-left">
+        <img class="brand-logo" src="icons/icon48.png" width="30" height="30" alt="Logo KuesionerAuto">
+        <h1>KuesionerAuto</h1>
+      </div>
+      <span class="version">v2.1.0</span>
+    </div>
+    <p class="subtitle">Pengisi kuesioner perkuliahan SIAKADU Universitas Lampung.</p>
+  </header>
+
+  <main>
+    <a class="cta" href="https://siakadu.unila.ac.id/siakad/list_angket" target="_blank" rel="noopener noreferrer">
+      Buka Halaman Kuesioner
+    </a>
+
+    <section class="notes" aria-labelledby="usage-heading">
+      <h2 id="usage-heading">Alur di Halaman Kuesioner</h2>
+      <ol>
+        <li>Login ke SIAKADU lalu buka <strong>list_angket</strong>.</li>
+        <li>Panel kontrol muncul otomatis di pojok kanan atas beserta NPM yang terdeteksi.</li>
+        <li>Pilih nilai tetap atau mode acak per pertanyaan, lalu klik <strong>Uji 1</strong> atau <strong>Isi Semua</strong>.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <span>Aktif hanya di siakadu.unila.ac.id/siakad/list_angket</span>
+    <span>Adaptasi dari <a href="https://github.com/dafahan/AutoKuesioner" target="_blank" rel="noopener noreferrer">dafahan/AutoKuesioner</a></span>
+  </footer>
+</body>
+</html>

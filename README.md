@@ -24,7 +24,7 @@ Gunakan tool ini seperlunya saja untuk membantu pengisian kuesioner pada akun SI
 Berlaku untuk Chrome, Edge, Brave, Opera, Vivaldi, dan browser berbasis Chromium lainnya.
 
 ### Instalasi
-1. Siapkan folder proyek ini (`KuesionerAuto`) yang berisi `manifest.json`, `fill.js`, `khs.js`, `launcher.js`, `popup.html`, dan folder `icons/`.
+1. Download paket ZIP terbaru dari halaman [GitHub Releases](https://github.com/PututArli/SIAKADU-Auto-Kuesioner/releases/latest), lalu ekstrak ke sebuah folder (berisi `manifest.json`, `fill.js`, `khs.js`, `launcher.js`, `popup.html`, dan folder `icons/`).
 2. Buka halaman ekstensi browser:
    - Chrome / Brave / Opera: ketik `chrome://extensions` di address bar.
    - Microsoft Edge: ketik `edge://extensions` di address bar.

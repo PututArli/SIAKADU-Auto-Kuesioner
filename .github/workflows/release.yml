@@ -1,0 +1,36 @@
+name: Build & Publish Extension Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package clean extension ZIP
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ZIP_NAME="KuesionerAuto-SIAKADU-${TAG}.zip"
+          zip -r "${ZIP_NAME}" manifest.json fill.js khs.js launcher.js popup.html icons README.md
+          echo "ZIP_NAME=${ZIP_NAME}" >> "$GITHUB_ENV"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "${ZIP_NAME}" \
+            --title "KuesionerAuto SIAKADU UNILA ${GITHUB_REF_NAME}" \
+            --notes "## Cara Pasang (Chrome / Edge / Brave / Opera)
+          1. Download file **${ZIP_NAME}** di bawah, lalu ekstrak ke sebuah folder.
+          2. Buka \`chrome://extensions\` (atau \`edge://extensions\`).
+          3. Aktifkan **Developer mode** di pojok kanan atas.
+          4. Klik **Load unpacked** dan pilih folder hasil ekstrak tadi.
+          5. Login ke SIAKADU UNILA; panel otomatis muncul di \`/siakad/*\`, \`/siakad/list_angket\`, dan \`/siakad/list_khs\`."

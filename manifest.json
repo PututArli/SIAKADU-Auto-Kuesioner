@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "KuesionerAuto SIAKADU UNILA",
-  "version": "2.1.0",
-  "description": "Otomatisasi pengisian kuesioner perkuliahan di SIAKADU Universitas Lampung (/siakad/list_angket).",
+  "version": "2.3.0",
+  "description": "Otomatisasi pengisian kuesioner perkuliahan dan simulasi KHS (IPS/IPK + Export CSV) di SIAKADU Universitas Lampung.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -24,6 +24,28 @@
       ],
       "js": [
         "fill.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://siakadu.unila.ac.id/siakad/list_khs*"
+      ],
+      "js": [
+        "khs.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://siakadu.unila.ac.id/siakad/*"
+      ],
+      "exclude_matches": [
+        "https://siakadu.unila.ac.id/siakad/list_angket*",
+        "https://siakadu.unila.ac.id/siakad/list_khs*"
+      ],
+      "js": [
+        "launcher.js"
       ],
       "run_at": "document_idle"
     }

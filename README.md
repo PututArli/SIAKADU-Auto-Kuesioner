@@ -1,8 +1,8 @@
 # KuesionerAuto SIAKADU UNILA
 
-![Lazy Student](https://img.shields.io/badge/made%20for-lazy%20students-14532D)
+![Lazy Student](https://img.shields.io/badge/made%20for-lazy%20students-0B3B8C)
 
-Extension browser (Chrome, Edge, Brave, Opera) dan script console untuk membantu pengisian kuesioner perkuliahan mahasiswa Universitas Lampung (UNILA) di halaman `https://siakadu.unila.ac.id/siakad/list_angket`.
+Extension browser (Chrome, Edge, Brave, Opera) dan script console untuk membantu pengisian kuesioner perkuliahan (`list_angket`) serta simulasi IPS/IPK dan export CSV KHS (`list_khs`) di SIAKADU Universitas Lampung (UNILA).
 
 ## Disclaimer
 
@@ -16,6 +16,8 @@ Gunakan tool ini seperlunya saja untuk membantu pengisian kuesioner pada akun SI
 - Membaca form `#form_data` secara dinamis sebelum submit sehingga tetap aman jika jumlah pertanyaan berubah.
 - Verifikasi respons server untuk mendeteksi halaman Error SIAKADU (yang tetap mengembalikan HTTP 200) atau sesi login yang habis agar tidak menampilkan status sukses palsu.
 - Panel Shadow DOM dengan konfirmasi inline, tombol perkecil (dock), dan tombol hentikan proses saat berjalan.
+- **Auto-deteksi SIAKADU (`/siakad/*`):** Saat membuka halaman SIAKADU mana pun (misalnya Dashboard `/siakad/home`), kartu menu cepat langsung muncul otomatis di pojok kanan bawah untuk pindah 1-klik ke Kuesioner atau Simulasi KHS.
+- **Simulasi KHS (`list_khs`):** Hitung simulasi IPS secara langsung dengan mengubah target nilai tiap mata kuliah (termasuk tombol cepat ubah semua nilai `T` menjadi `A` atau `B+`), proyeksi IPK kumulatif (dengan input SKS lulus sebelumnya), dan export tabel KHS asli maupun hasil simulasi ke file CSV.
 
 ## Cara 1: Pasang sebagai Extension (Disarankan)
 
@@ -68,7 +70,9 @@ Saat dijalankan lewat DevTools Console, helper berikut juga tersedia:
 ## Struktur File
 
 - `manifest.json`: konfigurasi Chrome/Edge Extension (Manifest V3).
-- `fill.js`: script utama pengisi kuesioner dan panel UI.
+- `fill.js`: script pengisi kuesioner dan panel UI untuk `/siakad/list_angket`.
+- `khs.js`: script simulasi kalkulator IPS/IPK dan export CSV untuk `/siakad/list_khs`.
+- `launcher.js`: kartu menu cepat otomatis untuk halaman `/siakad/*` lainnya (misalnya `/siakad/home`).
 - `popup.html`: tampilan popup saat ikon extension di toolbar diklik.
 - `icons/`: logo extension (`icon.svg`, `icon16.png`, `icon48.png`, `icon128.png`).
 

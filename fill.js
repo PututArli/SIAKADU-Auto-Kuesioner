@@ -1074,6 +1074,36 @@
                 text-decoration: underline;
             }
 
+            .aq-nav {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                padding: 6px 14px;
+                background: var(--bg);
+                border-bottom: 1px solid var(--border);
+                font-size: 12px;
+            }
+
+            .aq-nav-link {
+                color: var(--accent);
+                text-decoration: none;
+                font-weight: 600;
+                padding: 3px 4px;
+                border-radius: 3px;
+                cursor: pointer;
+            }
+
+            .aq-nav-link:hover {
+                text-decoration: underline;
+                background: var(--surface);
+            }
+
+            .aq-nav-link:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 2px;
+            }
+
             @media (prefers-reduced-motion: no-preference) {
                 .aq-btn,
                 .aq-dock,
@@ -1155,6 +1185,11 @@
                         </button>
                     </div>
                 </div>
+
+                <nav class="aq-nav" aria-label="Navigasi cepat SIAKADU">
+                    <a class="aq-nav-link" href="/siakad/home">&larr; Beranda</a>
+                    <a class="aq-nav-link" href="/siakad/list_khs">Simulasi KHS</a>
+                </nav>
 
                 <div class="aq-meta">
                     <div class="aq-meta-grid">

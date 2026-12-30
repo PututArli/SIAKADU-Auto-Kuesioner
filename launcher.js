@@ -29,6 +29,10 @@
                 box-sizing: border-box;
             }
 
+            [hidden] {
+                display: none !important;
+            }
+
             a[href],
             button:not(:disabled) {
                 cursor: pointer;

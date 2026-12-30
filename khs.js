@@ -462,6 +462,10 @@
                 box-sizing: border-box;
             }
 
+            [hidden] {
+                display: none !important;
+            }
+
             button:not(:disabled),
             select:not(:disabled),
             label[for] {

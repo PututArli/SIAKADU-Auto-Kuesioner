@@ -1080,32 +1080,38 @@
 
             .aq-nav {
                 display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 8px;
-                padding: 6px 14px;
-                background: var(--bg);
+                background: var(--surface);
                 border-bottom: 1px solid var(--border);
                 font-size: 12px;
             }
 
             .aq-nav-link {
-                color: var(--accent);
+                flex: 1;
+                text-align: center;
+                color: var(--ink-muted);
                 text-decoration: none;
-                font-weight: 600;
-                padding: 3px 4px;
-                border-radius: 3px;
+                font-weight: 500;
+                padding: 7px 6px;
+                border-bottom: 2px solid transparent;
                 cursor: pointer;
             }
 
             .aq-nav-link:hover {
-                text-decoration: underline;
-                background: var(--surface);
+                color: var(--accent);
+                background: var(--bg);
+            }
+
+            .aq-nav-link--active {
+                color: var(--accent);
+                font-weight: 700;
+                background: var(--bg);
+                border-bottom-color: var(--accent);
+                cursor: default;
             }
 
             .aq-nav-link:focus-visible {
                 outline: 2px solid var(--accent);
-                outline-offset: 2px;
+                outline-offset: -2px;
             }
 
             @media (prefers-reduced-motion: no-preference) {
@@ -1190,9 +1196,10 @@
                     </div>
                 </div>
 
-                <nav class="aq-nav" aria-label="Navigasi cepat SIAKADU">
-                    <a class="aq-nav-link" href="/siakad/home">&larr; Beranda</a>
-                    <a class="aq-nav-link" href="/siakad/list_khs">Simulasi KHS</a>
+                <nav class="aq-nav" aria-label="Navigasi SIAKADU">
+                    <a class="aq-nav-link" href="/siakad/home">Beranda</a>
+                    <span class="aq-nav-link aq-nav-link--active" aria-current="page">Kuesioner</span>
+                    <a class="aq-nav-link" href="/siakad/list_khs">KHS</a>
                 </nav>
 
                 <div class="aq-meta">

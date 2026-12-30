@@ -596,33 +596,39 @@
 
             .khs-nav {
                 display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 8px;
-                padding: 6px 14px;
-                background: var(--paper);
+                background: var(--surface);
                 border-bottom: 1px solid var(--border);
                 font-size: 12px;
                 flex-shrink: 0;
             }
 
             .khs-nav-link {
-                color: var(--accent);
+                flex: 1;
+                text-align: center;
+                color: var(--ink-muted);
                 text-decoration: none;
-                font-weight: 600;
-                padding: 3px 4px;
-                border-radius: 3px;
+                font-weight: 500;
+                padding: 7px 6px;
+                border-bottom: 2px solid transparent;
                 cursor: pointer;
             }
 
             .khs-nav-link:hover {
-                text-decoration: underline;
-                background: var(--surface);
+                color: var(--accent);
+                background: var(--paper);
+            }
+
+            .khs-nav-link--active {
+                color: var(--accent);
+                font-weight: 700;
+                background: var(--paper);
+                border-bottom-color: var(--accent);
+                cursor: default;
             }
 
             .khs-nav-link:focus-visible {
                 outline: 2px solid var(--accent);
-                outline-offset: 2px;
+                outline-offset: -2px;
             }
 
             .khs-ips-grid {
@@ -955,9 +961,10 @@
                     </div>
                 </div>
 
-                <nav class="khs-nav" aria-label="Navigasi cepat SIAKADU">
-                    <a class="khs-nav-link" href="/siakad/home">&larr; Beranda</a>
+                <nav class="khs-nav" aria-label="Navigasi SIAKADU">
+                    <a class="khs-nav-link" href="/siakad/home">Beranda</a>
                     <a class="khs-nav-link" href="/siakad/list_angket">Kuesioner</a>
+                    <span class="khs-nav-link khs-nav-link--active" aria-current="page">KHS</span>
                 </nav>
 
                 <div class="khs-summary">
